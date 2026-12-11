@@ -1,11 +1,13 @@
-# Hospital ERP: SQL Database Project
+# Hospital ERP: 3NF Relational Database Schema
 
-Arrowstack Internship, Database Management (SQL) track.
+Arrowstack Internship, Database Management (SQL) track. **Task 1: 3NF Relational Database Schema Design for Hospital ERP.**
 
-| Task | File | What it covers |
-|------|------|----------------|
-| Task 1: 3NF Relational Schema for Hospital ERP | `task1_schema_mysql.sql`, `task1_sample_data_mysql.sql` | 12 normalized tables, PK/FK, CHECK and UNIQUE constraints, indexes, sample data |
-| Task 2: Business Analytics with Window Functions & CTEs | `task2_queries_mysql.sql` | 8 analytics queries using RANK, DENSE_RANK, NTILE, LAG, ROW_NUMBER, running SUM, AVG OVER, and a recursive CTE |
+## Files
+
+| File | Purpose |
+|------|---------|
+| `task1_schema_mysql.sql` | Creates the `hospital_erp` database with 12 normalized tables, primary and foreign keys, CHECK and UNIQUE constraints, and indexes |
+| `task1_sample_data_mysql.sql` | Loads sample departments, doctors, patients, rooms, appointments, admissions, prescriptions, bills and payments |
 
 ## How to run
 
@@ -14,7 +16,7 @@ Requires MySQL 8.0 or newer. From the `mysql>` prompt:
 ```sql
 SOURCE path/to/task1_schema_mysql.sql;
 SOURCE path/to/task1_sample_data_mysql.sql;
-SOURCE path/to/task2_queries_mysql.sql;
+SHOW TABLES;
 ```
 
 The schema script creates the `hospital_erp` database itself.
@@ -46,17 +48,6 @@ erDiagram
   - Department names live only in `departments`; doctors and rooms hold just the foreign key.
   - Medication prices live only in `medications`.
   - Bill totals and payment status are not stored. They are derived from `bill_items` and `payments` (Task 2, Q3), so they can never go out of sync.
-
-## Task 2 queries
-
-1. **Doctor workload ranking** within each department (`RANK`, share of department total)
-2. **Monthly revenue**, with running total and month-over-month growth (`SUM OVER`, `LAG`)
-3. **Outstanding balance and payment status** per bill (multiple CTEs)
-4. **Patient spending quartiles** and cumulative revenue share (`NTILE`, Pareto)
-5. **Visit history**, with visit number and days since last visit (`ROW_NUMBER`, `LAG`, named `WINDOW`)
-6. **Top 2 medications** per department (`DENSE_RANK`)
-7. **Length of stay** compared with the department average (`AVG OVER PARTITION`)
-8. **Daily inpatient census** for a month, including zero days (recursive CTE)
 
 ## Tools
 
